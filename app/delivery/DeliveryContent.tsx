@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import menu from "./delivery-menu.json";
+import { getDeliveryCatalog, toDeliveryMenu, type DeliveryMenu, type DeliveryMenuProduct } from "../lib/deliveryCatalog";
 import styles from "./delivery.module.css";
 import PleasantWebChat from "./PleasantWebChat";
 import Link from "next/link";
@@ -18,6 +19,7 @@ type Offer = { kind: "prime_time" | "multi_ounce"; quantity?: number; price?: nu
 type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: PriceOption[]; offers?: Offer[] };
 type Filter = "ALL" | Tier;
 
+const snapshot = toDeliveryMenu(menu);
 const fallbackProducts = menu.products as Product[];
 const filters: Filter[] = ["ALL", "Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 const tierOrder: Tier[] = ["Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
@@ -59,8 +61,8 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts }: { initialProducts?: DeliveryMenuProduct[] }) {
+  const [products, setProducts] = useState<Product[]>((initialProducts?.length ? initialProducts : fallbackProducts) as Product[]);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -80,15 +82,16 @@ export default function DeliveryContent() {
   }
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch("https://milestone-1-demo.vercel.app/api/catalog?store=PC", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
+    let cancelled = false;
+    const previous: DeliveryMenu = {
+      products: (initialProducts?.length ? initialProducts : fallbackProducts) as DeliveryMenuProduct[],
+      importedAt: snapshot.importedAt,
+    };
+    getDeliveryCatalog(snapshot, fetch, previous).then((next) => {
+      if (!cancelled && next.products.length > 0) setProducts(next.products as Product[]);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [initialProducts]);
 
   useEffect(() => {
     if (!selected) return;
