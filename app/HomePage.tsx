@@ -272,6 +272,40 @@ export default function HomePage({ initialReviews, initialReviewStats, initialFl
 
       <WeedDiscoveryModule />
 
+      {/* ── FIND US (additive, compact: address, hours, how to get here) ── */}
+      <section className={styles.authoritySection} aria-labelledby="find-us-title" id="find-us">
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.authorityEyebrow}>Mount Pleasant & Eglinton</span>
+            <h2 className={styles.sectionTitle} id="find-us-title">Find us on Mount Pleasant Road</h2>
+            <p className={styles.sectionSubtitle}>
+              Pleasant Cannabis is a walk-in dispensary at {STORE_NAP.addressLine}, near the corner of Mt Pleasant Rd and Eglinton Ave E. Adults 19+ with government photo ID.
+            </p>
+          </div>
+          <div className={styles.authorityGrid}>
+            <div className={styles.authorityCard}>
+              <strong>Address</strong>
+              <span>{STORE_NAP.streetAddress}, {STORE_NAP.addressLocality} {STORE_NAP.addressRegion}. Nearest intersection: {STORE_NAP.intersection}.</span>
+            </div>
+            <div className={styles.authorityCard}>
+              <strong>Hours</strong>
+              <span>{STORE_NAP.hoursLabel}, {STORE_NAP.hoursDetail}.</span>
+            </div>
+            <div className={styles.authorityCard}>
+              <strong>Getting here</strong>
+              <span>Eglinton station on Line 1 is about 800 m away. Walk east along Eglinton Avenue East to Mt Pleasant Road. There is also a bus stop on Mt Pleasant Rd at Eglinton.</span>
+            </div>
+          </div>
+          <div className={styles.visitHubActions} style={{ marginTop: "24px", marginBottom: 0 }}>
+            <a className={styles.visitHubPrimary} href={STORE_NAP.mapsSearchUrl}>
+              Directions to 758 Mt Pleasant Rd
+            </a>
+            <Link className={styles.visitHubSecondary} href="/visit">
+              TTC, parking and landmark notes
+            </Link>
+          </div>
+        </div>
+      </section>
       <section className={styles.authoritySection} aria-labelledby="local-guide-title">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
