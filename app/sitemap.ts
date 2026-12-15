@@ -128,6 +128,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     },
   ];
+  const originalPackageArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/should-you-keep-weed-in-the-original-package`,
+      lastModified: "2026-12-15",
+      changeFrequency: "weekly",
+      priority: 0.65,
+    },
+  ];
 
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
@@ -156,5 +164,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...exoticWeedArticle, ...bubblerPipeArticle, ...strainNamingArticle, ...winterStorageArticle, ...zaMeaningArticle, ...sherlockPipeArticle, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...exoticWeedArticle, ...bubblerPipeArticle, ...strainNamingArticle, ...winterStorageArticle, ...zaMeaningArticle, ...sherlockPipeArticle, ...originalPackageArticle, ...fleetArticlePages]);
 }
