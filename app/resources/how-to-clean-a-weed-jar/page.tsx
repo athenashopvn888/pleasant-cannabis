@@ -57,22 +57,22 @@ export default function HowToCleanAWeedJarPage() {
             </p>
             <ol>
               <li>
-                <strong>Empty it fully.</strong> Tip out every crumb and bit of shake. Any flower you&apos;re moving goes into a closed container while you work.
+                <strong>Empty it fully.</strong>{" "}Tip out every crumb and bit of shake. Any flower you&apos;re moving goes into a closed container while you work.
               </li>
               <li>
-                <strong>Take the lid apart.</strong> If there&apos;s a removable rubber or silicone ring, pull it out. That ring is where smell likes to hide.
+                <strong>Take the lid apart.</strong>{" "}If there&apos;s a removable rubber or silicone ring, pull it out. That ring is where smell likes to hide.
               </li>
               <li>
-                <strong>Warm water, plain dish soap.</strong> Unscented is the smarter pick, so you&apos;re not trading weed smell for fake lemon.
+                <strong>Warm water, plain dish soap.</strong>{" "}Unscented is the smarter pick, so you&apos;re not trading weed smell for fake lemon.
               </li>
               <li>
-                <strong>Scrub the shoulders.</strong> A bottle brush reaches the curve under the neck, where film collects.
+                <strong>Scrub the shoulders.</strong>{" "}A bottle brush reaches the curve under the neck, where film collects.
               </li>
               <li>
-                <strong>Rinse, then rinse again.</strong> Keep going until you smell nothing at all.
+                <strong>Rinse, then rinse again.</strong>{" "}Keep going until you smell nothing at all.
               </li>
               <li>
-                <strong>Dry it completely.</strong> Upside down on a rack, lid and ring beside it. Overnight is a sensible rule.
+                <strong>Dry it completely.</strong>{" "}Upside down on a rack, lid and ring beside it. Overnight is a sensible rule.
               </li>
             </ol>
 
@@ -90,16 +90,16 @@ export default function HowToCleanAWeedJarPage() {
             </p>
             <ul>
               <li>
-                <strong>Soak first.</strong> Fill the jar with hot (not boiling) soapy water and drop the lid and ring into a bowl of the same. Leave them a good while.
+                <strong>Soak first.</strong>{" "}Fill the jar with hot (not boiling) soapy water and drop the lid and ring into a bowl of the same. Leave them a good while.
               </li>
               <li>
-                <strong>Rubbing alcohol for stubborn film.</strong> A little on a cloth or paper towel lifts resin off glass. Use it in a ventilated room, well away from any flame, then wash with soap and water again so no alcohol smell stays behind.
+                <strong>Rubbing alcohol for stubborn film.</strong>{" "}A little on a cloth or paper towel lifts resin off glass. Use it in a ventilated room, well away from any flame, then wash with soap and water again so no alcohol smell stays behind.
               </li>
               <li>
-                <strong>Coarse salt as a scrub.</strong> A spoonful of coarse salt with a splash of warm water, lid on, a good shake. It acts like a soft scouring pad on the inside walls.
+                <strong>Coarse salt as a scrub.</strong>{" "}A spoonful of coarse salt with a splash of warm water, lid on, a good shake. It acts like a soft scouring pad on the inside walls.
               </li>
               <li>
-                <strong>No metal scrapers.</strong> Use a soft cloth, sponge or bottle brush instead.
+                <strong>No metal scrapers.</strong>{" "}Use a soft cloth, sponge or bottle brush instead.
               </li>
             </ul>
 
@@ -110,13 +110,13 @@ export default function HowToCleanAWeedJarPage() {
             <p>Smell-busting moves, simplest first:</p>
             <ul>
               <li>
-                <strong>Baking soda paste</strong> on the gasket and the inside of the lid, left to sit, then rinsed off.
+                <strong>Baking soda paste</strong>{" "}on the gasket and the inside of the lid, left to sit, then rinsed off.
               </li>
               <li>
-                <strong>A white vinegar rinse</strong> for the glass, followed by plain water so vinegar doesn&apos;t become the new smell.
+                <strong>A white vinegar rinse</strong>{" "}for the glass, followed by plain water so vinegar doesn&apos;t become the new smell.
               </li>
               <li>
-                <strong>Air it out.</strong> Leave the clean, dry jar open on the rack for a while. Fresh air does more work than people expect.
+                <strong>Air it out.</strong>{" "}Leave the clean, dry jar open on the rack for a while. Fresh air does more work than people expect.
               </li>
             </ul>
             <p>
@@ -185,16 +185,16 @@ export default function HowToCleanAWeedJarPage() {
             <h2>Quick answers on how to clean a weed jar</h2>
             <ul>
               <li>
-                <strong>What soap?</strong> Plain, unscented dish soap.
+                <strong>What soap?</strong>{" "}Plain, unscented dish soap.
               </li>
               <li>
-                <strong>Can I skip the drying step?</strong> No. Dry is the finish line.
+                <strong>Can I skip the drying step?</strong>{" "}No. Dry is the finish line.
               </li>
               <li>
-                <strong>The smell won&apos;t leave?</strong> Check the gasket before anything else.
+                <strong>The smell won&apos;t leave?</strong>{" "}Check the gasket before anything else.
               </li>
               <li>
-                <strong>The film won&apos;t budge?</strong> A longer soak, a little rubbing alcohol on a cloth, then wash again.
+                <strong>The film won&apos;t budge?</strong>{" "}A longer soak, a little rubbing alcohol on a cloth, then wash again.
               </li>
             </ul>
 
