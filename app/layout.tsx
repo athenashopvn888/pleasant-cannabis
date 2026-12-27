@@ -1,3 +1,4 @@
+import RefreshStoreMenu from "./components/RefreshStoreMenu";
 import CigaretteStateProvider from "./components/CigaretteStateProvider";
 import FleetContentProvider from "./components/FleetContentProvider";
 import FullNameNap from "./components/FullNameNap";
@@ -102,6 +103,7 @@ export default async function RootLayout({
         />
       </head>
       <body className={`${outfit.variable} ${playfair.variable} ${quicksand.variable}`}>
+        <RefreshStoreMenu />
         <Link className="deliveryAnnouncement" href="/weed-delivery-toronto">
           NEW WEED DELIVERY MENU IS HERE — CLICK TO EXPLORE
         </Link>
