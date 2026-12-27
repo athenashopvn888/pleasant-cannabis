@@ -1,0 +1,48 @@
+.banner {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-decoration: none;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+}
+
+.frame .desktop {
+  display: none;
+}
+
+.frame .mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .banner {
+    padding: 20px 24px 16px;
+  }
+
+  .frame .desktop {
+    display: block;
+  }
+
+  .frame .mobile {
+    display: none;
+  }
+}
