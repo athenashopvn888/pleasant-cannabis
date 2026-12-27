@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { allFlowers, allItems, type FlowerProduct, type ItemProduct } from "./products";
-import { getTvData } from "./tvStock";
+import { getTvData } from "./fullPos";
 import { filterCigaretteItems } from "./siteConfig";
 
 export const getResolvedFlowers = cache(async (): Promise<FlowerProduct[]> => {
@@ -11,7 +11,7 @@ export const getResolvedFlowers = cache(async (): Promise<FlowerProduct[]> => {
     staticFlowers: allFlowers,
     staticItems: allItems,
   });
-  return body as FlowerProduct[];
+  return body as unknown as FlowerProduct[];
 });
 
 export const getResolvedItems = cache(async (): Promise<ItemProduct[]> => {
@@ -20,5 +20,5 @@ export const getResolvedItems = cache(async (): Promise<ItemProduct[]> => {
     staticFlowers: allFlowers,
     staticItems: allItems,
   });
-  return filterCigaretteItems(body as ItemProduct[]);
+  return filterCigaretteItems(body as unknown as ItemProduct[]);
 });

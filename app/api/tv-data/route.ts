@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
 import { allFlowers, allItems } from "../../lib/products";
 import { getCigaretteSnapshot, reconcileSurfaceItems, snapshotHeaders } from "../../lib/cigaretteFeed";
-import { getTvData } from "../../lib/tvStock";
+import { getTvData } from "../../lib/fullPos";
 
 export const runtime = "nodejs";
 
-// Always run the handler. Upstream Apps Script reads are cached for ~300s
-// inside getTvData; cigarette on/off is re-read about every 60s.
+// The server reads POS independently of the cigarette schedule.
 // This response itself is not cached (Cache-Control: no-store).
 export const revalidate = 0;
 
@@ -15,15 +14,15 @@ export async function GET(request: Request) {
   const snap = await getCigaretteSnapshot();
   const cigHeaders = snapshotHeaders(snap);
 
-  const { body, headers } = await getTvData({
+  const { body, headers, dataset } = await getTvData({
     type,
     staticFlowers: allFlowers,
     staticItems: allItems,
   });
 
-  let payload = body;
+  let payload: unknown[] = body;
   if (type === "items" && Array.isArray(body)) {
-    payload = reconcileSurfaceItems(body, snap.items, snap.tv.show);
+    payload = reconcileSurfaceItems(dataset.items, [], snap.tv.show);
     headers["x-tv-data-item-count"] = String(payload.length);
   }
 
