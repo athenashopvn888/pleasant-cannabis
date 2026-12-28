@@ -4,10 +4,24 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { allItems, CATEGORY_CONFIG, type ItemProduct } from "../../lib/products";
+import { getResolvedItems } from "../../lib/resolvedProducts";
+import { getCigaretteSnapshot, reconcileSurfaceItems } from "../../lib/cigaretteFeed";
 import { getItemData } from "../../lib/itemData";
 import { getItemPriceDisplay } from "../../lib/itemPricing";
 import Magnifier from "../../components/Magnifier";
 import styles from "../../flower/[slug]/flower.module.css";
+
+export const dynamic = "force-dynamic";
+
+async function findLiveItem(slug: string): Promise<ItemProduct | undefined> {
+  try {
+    const { web } = await getCigaretteSnapshot();
+    const items = reconcileSurfaceItems(await getResolvedItems(), [], web.show);
+    return items.find((entry) => entry.slug === slug) ?? allItems.find((entry) => entry.slug === slug);
+  } catch {
+    return allItems.find((entry) => entry.slug === slug);
+  }
+}
 
 /* -- Pre-generate all item pages -- */
 export function generateStaticParams() {
@@ -21,7 +35,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = allItems.find((i) => i.slug === slug);
+  const item = await findLiveItem(slug);
   if (!item) return {};
 
   const itemData = getItemData(item.category, item.name);
@@ -118,7 +132,7 @@ export default async function ItemPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = allItems.find((i) => i.slug === slug);
+  const item = await findLiveItem(slug);
   if (!item) notFound();
 
   const catInfo = Object.values(CATEGORY_CONFIG).find(c => c.name.toUpperCase() === item.category.toUpperCase() || c.name === item.category);
