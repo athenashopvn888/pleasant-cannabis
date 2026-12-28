@@ -68,6 +68,9 @@ export default function Footer() {
               <Link href="/info/cheap-weed-mount-pleasant">
                 Cheap Weed Mount Pleasant
               </Link>
+              {showCigarettes ? (<Link href="/native-cigarettes-mount-pleasant">
+                Native Cigarettes Mount Pleasant
+              </Link>) : null}
               {showCigarettes ? (<Link href="/info/native-cigarettes-mount-pleasant">
                 Native Cigarettes
               </Link>) : null}

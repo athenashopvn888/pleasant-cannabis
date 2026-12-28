@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/weed-delivery-toronto`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/weed-dispensary-mount-pleasant`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/24-hour-mount-pleasant-dispensary`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/native-cigarettes-mount-pleasant`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/native-cigarettes-mount-pleasant`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/nicotine-vape-mount-pleasant`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/vape-shop-mount-pleasant`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
   ];
