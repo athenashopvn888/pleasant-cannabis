@@ -144,6 +144,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     },
   ];
+  const freezeWeedArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/should-you-freeze-weed`,
+      lastModified: "2026-12-29",
+      changeFrequency: "weekly",
+      priority: 0.65,
+    },
+  ];
 
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
@@ -172,5 +180,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...exoticWeedArticle, ...bubblerPipeArticle, ...strainNamingArticle, ...winterStorageArticle, ...zaMeaningArticle, ...sherlockPipeArticle, ...originalPackageArticle, ...cleanWeedJarArticle, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...exoticWeedArticle, ...bubblerPipeArticle, ...strainNamingArticle, ...winterStorageArticle, ...zaMeaningArticle, ...sherlockPipeArticle, ...originalPackageArticle, ...cleanWeedJarArticle, ...freezeWeedArticle, ...fleetArticlePages]);
 }
