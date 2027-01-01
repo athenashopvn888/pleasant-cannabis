@@ -1,5 +1,6 @@
 "use client";
 
+import SetbCard from "./SetbCard";
 import { useCigaretteState } from "../components/CigaretteStateProvider";
 import { readCigaretteTvHeader } from "../lib/cigDecision";
 import { tvCigaretteCards } from "../lib/tvCigaretteBoard";
@@ -398,6 +399,9 @@ export default function TV2Page() {
                 );
               }
 
+              if (card.id === "CIGARETTES" && tvCig.show && filtered.length) {
+                return <SetbCard postersOn={!daytime} key={card.id} title={title} items={filtered} />;
+              }
               return (
                 <ItemCard key={card.id} title={title} accent={card.accent}
                   items={filtered} hiIdx={highlights[card.id]||0} preset={card.preset}
